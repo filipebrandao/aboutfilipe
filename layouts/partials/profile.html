@@ -1,0 +1,21 @@
+<section id="about">
+  {{ hugo.Data.me.summary | markdownify }}
+  {{ with site.Params.social }}
+    {{ $icons := dict "email" "envelope" "rss" "rss" "scholar" "graduation-cap" }}
+    {{ $last := sub (len .) 1 }}
+    <p>Find me on
+      {{ range $i, $link := . -}}
+        {{- if $i }}{{ if eq $i $last }} and {{ else }}, {{ end }}{{ end -}}
+        {{- $href := .link -}}
+        {{- if eq .name "email" }}{{ $href = printf "mailto:%s" .link }}{{ end -}}
+        <a class="icon" target="_blank" rel="noopener" href="{{ $href }}" aria-label="{{ .name }}">
+          {{- with index $icons .name -}}
+            <i class="fa-solid fa-{{ . }}" aria-hidden="true"></i>
+          {{- else -}}
+            <i class="fa-brands fa-{{ lower $link.name }}" aria-hidden="true"></i>
+          {{- end -}}
+        </a>
+      {{- end -}}.
+    </p>
+  {{ end }}
+</section>

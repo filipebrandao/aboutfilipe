@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="{{ site.Language.Locale }}">
+  {{ partial "head.html" . }}
+  <body class="max-width mx-auto px3 ltr">
+    <div class="content index py4">
+      {{ block "header" . }}{{ partial "header.html" . }}{{ end }}
+      {{ block "main" . }}{{ end }}
+      {{ partial "footer.html" . }}
+    </div>
+    <script src="{{ "lib/jquery/dist/jquery.min.js" | relURL }}"></script>
+    <script src="{{ "js/main.js" | relURL }}"></script>
+    {{ block "scripts" . }}{{ end }}
+  </body>
+</html>

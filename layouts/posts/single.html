@@ -1,0 +1,55 @@
+{{ define "header" }}
+  {{ partial "page_nav.html" . }}
+{{ end }}
+
+{{ define "main" }}
+  <article class="post" itemscope itemtype="https://schema.org/BlogPosting">
+    <header>
+      <h1 class="posttitle" itemprop="name headline">{{ .Title }}</h1>
+      <div class="meta">
+        {{ with site.Params.author }}
+          <span class="author" itemprop="author">{{ . }}</span>
+        {{ end }}
+        {{ $format := site.Params.dateFormat | default "2006-01-02" }}
+        <div class="postdate">
+          <time datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}" itemprop="datePublished">{{ .Date.Format $format }}</time>
+          {{ if and site.Params.show_updated (ne .Lastmod .Date) }}
+            (Updated: <time datetime="{{ .Lastmod.Format "2006-01-02T15:04:05Z07:00" }}" itemprop="dateModified">{{ .Lastmod.Format $format }}</time>)
+          {{ end }}
+        </div>
+        {{ if site.Params.showReadTime }}
+          <div class="article-read-time"><i class="fa-regular fa-clock"></i> {{ .ReadingTime }} minute read</div>
+        {{ end }}
+        {{ with .GetTerms "categories" }}
+          <div class="article-category">
+            <i class="fa-solid fa-box-archive"></i>
+            {{ range $i, $term := . }}{{ if $i }}, {{ end }}<a class="category-link" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}
+          </div>
+        {{ end }}
+        {{ with .GetTerms "tags" }}
+          <div class="article-tag">
+            <i class="fa-solid fa-tag"></i>
+            {{ range $i, $term := . }}{{ if $i }}, {{ end }}<a class="tag-link" href="{{ .RelPermalink }}" rel="tag">{{ .LinkTitle }}</a>{{ end }}
+          </div>
+        {{ end }}
+      </div>
+    </header>
+    {{ with .Resources.ByType "image" }}
+      <div class="article-gallery">
+        {{ range . }}
+          <a class="gallery-item" href="{{ .RelPermalink }}"><img src="{{ .RelPermalink }}" itemprop="image" alt="{{ .Title }}"></a>
+        {{ end }}
+      </div>
+    {{ end }}
+    {{ if site.Params.tocInline }}<div id="toc">{{ .TableOfContents }}</div>{{ end }}
+    <div class="content" itemprop="articleBody">{{ .Content }}</div>
+  </article>
+  {{ partial "comments.html" . }}
+  {{ partial "page_nav_mobile.html" . }}
+{{ end }}
+
+{{ define "scripts" }}
+  {{ if not site.Params.disableCopy }}
+    <script src="{{ "js/code-copy.js" | relURL }}"></script>
+  {{ end }}
+{{ end }}
