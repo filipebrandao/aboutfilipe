@@ -1,0 +1,13 @@
+<ul class="post-list">
+  {{ range . }}
+    <li class="post-item">
+      <div class="meta">
+        <time datetime="{{ .PublishDate.Format "2006-01-02" }}">{{ .PublishDate.Format (site.Params.dateFormat | default "2006-01-02") }}</time>
+      </div>
+      <div>
+        <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+        {{ if page.IsSection }}{{ with partial "description.html" . }}<p>{{ . }}</p>{{ end }}{{ end }}
+      </div>
+    </li>
+  {{ end }}
+</ul>

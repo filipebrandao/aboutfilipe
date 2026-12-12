@@ -8,10 +8,10 @@
          src="{{ $small.RelPermalink }}"
          srcset="{{ $medium.RelPermalink }} 2x, {{ $large.RelPermalink }} 3x">
     <div id="title">
-      <h1>{{ site.Title }}</h1>
+      {{ if .IsHome }}<h1>{{ site.Title }}</h1>{{ else }}<span class="h1">{{ site.Title }}</span>{{ end }}
     </div>
   </a>
-  <div id="nav">
+  <nav id="nav" aria-label="Main">
     <ul>
       <li class="icon">
         <a href="#" aria-label="Menu"><i class="fas fa-bars fa-2x" aria-hidden="true"></i></a>
@@ -20,5 +20,5 @@
         <li><a href="{{ .URL }}">{{ .Name }}</a></li>
       {{ end }}
     </ul>
-  </div>
+  </nav>
 </header>

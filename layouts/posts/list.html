@@ -1,0 +1,10 @@
+{{ define "main" }}
+  <section id="archive">
+    <h1>{{ hugo.Data.seo.archiveTitle }}</h1>
+    {{ range .Paginator.Pages.GroupByPublishDate "2006" }}
+      <h2>{{ .Key }}</h2>
+      {{ partial "post-list.html" .Pages }}
+    {{ end }}
+    {{ partial "pagination.html" . }}
+  </section>
+{{ end }}

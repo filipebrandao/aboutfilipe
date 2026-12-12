@@ -3,7 +3,9 @@
 
   {{ if .Site.Params.showWritingsOnHomepage }}
   <section id="writing">
-    <span class="h1"><a href="{{ .Site.Params.mainSection | absURL }}">Writings</a></span>
+    {{ with site.GetPage site.Params.mainSection }}
+      <h2 class="h1"><a href="{{ .RelPermalink }}">Writing</a></h2>
+    {{ end }}
     {{ if (and (and (isset .Site.Params "tagsoverview") (eq .Site.Params.tagsOverview true)) (gt (len .Site.Taxonomies.tags) 0)) }}
     <span class="h2">Topics</span>
     <span class="widget tagcloud">
@@ -21,29 +23,12 @@
     {{ if (isset .Site.Params "showallpostsonhomepage") }}
       {{ $showAllPostsOnHomePage = .Site.Params.ShowAllPostsOnHomePage }}
     {{ end }}
-    {{ $dataFormat := .Site.Params.dateFormat | default "2006-01-02" }}
     {{ $mainPosts := (sort ( where site.RegularPages "Type" "in" site.MainSections ) "Date" "desc") }}
     {{ if $showAllPostsOnHomePage }}
-    <ul class="post-list">
-      {{ range (.Paginate $mainPosts).Pages }}
-        <li class="post-item">
-          <div class="meta"><time datetime="{{ time .Date }}" itemprop="datePublished">{{ .Date.Format $dataFormat }}</time></div>
-          <span><a href="{{ .Permalink }}">{{ if .Title }} {{- .Title -}} {{ else }} {{- print "Untitled" -}}{{ end }}</a></span>
-        </li>
-      {{ end }}
-    </ul>
-
-    {{ partial "pagination.html" . }}
-
+      {{ partial "post-list.html" (.Paginate $mainPosts).Pages }}
+      {{ partial "pagination.html" . }}
     {{ else }}
-    <ul class="post-list">
-      {{ range first (site.Params.postsOnHomePage | default 5) $mainPosts }}
-        <li class="post-item">
-          <div class="meta"><time datetime="{{ time .Date }}" itemprop="datePublished">{{ .Date.Format $dataFormat }}</time></div>
-          <span><a href="{{ .Permalink }}">{{ if .Title }} {{- .Title -}} {{ else }} {{- print "Untitled" -}}{{ end }}</a></span>
-        </li>
-      {{ end }}
-    </ul>
+      {{ partial "post-list.html" (first (site.Params.postsOnHomePage | default 5) $mainPosts) }}
     {{ end }}
   </section>
   {{ end }}

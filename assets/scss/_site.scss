@@ -1,0 +1,19 @@
+// Cactus centers the site name on mobile only when it is a heading.
+@media (max-width: 480px) {
+  #header #title .h1 {
+    display: table-cell;
+    vertical-align: middle;
+  }
+}
+
+#archive .post-item p {
+  margin: .35rem 0 1.25rem;
+  text-align: left;
+}
+
+#archive .post-list .post-item .meta,
+.post-list .post-item .meta,
+#footer,
+#footer a {
+  color: #95999c;
+}

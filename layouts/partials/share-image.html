@@ -1,0 +1,8 @@
+{{- /* Compose a 1200 x 630 card in the Cactus palette. The outer margin keeps wrapped titles inside the frame. */ -}}
+{{- $portrait := (resources.Get site.Params.logo).Fill "128x128 center jpg q90" -}}
+{{- $canvas := images.Padding 72 928 430 0 "#1d1f21" -}}
+{{- $name := images.Text site.Title (dict "x" 164 "y" 81 "size" 46 "color" "#eeeeee") -}}
+{{- $domain := images.Text (urls.Parse site.BaseURL).Host (dict "x" 164 "y" 146 "size" 32 "color" "#2bbc8a") -}}
+{{- $text := images.Text . (dict "x" 0 "y" 297 "size" 66 "linespacing" 12 "color" "#eeeeee") -}}
+{{- $margin := images.Padding 0 72 "#1d1f21" -}}
+{{- return ($portrait | images.Filter $canvas $name $domain $text $margin) -}}

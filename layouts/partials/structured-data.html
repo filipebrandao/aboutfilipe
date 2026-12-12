@@ -1,0 +1,26 @@
+{{- $profile := (site.GetPage "/about").Permalink -}}
+{{- $author := dict "@type" "Person" "@id" (printf "%s#person" $profile)
+    "name" hugo.Data.me.name "url" $profile -}}
+{{- $data := dict "@context" "https://schema.org" "url" .page.Permalink
+    "name" .heading "description" .description "inLanguage" site.Language.Locale "image" .image -}}
+{{- if or .page.IsHome (eq .type "profile") }}
+  {{- $portrait := (resources.Get site.Params.logo).Fill "480x480 center jpg q85" -}}
+  {{- $profiles := slice -}}
+  {{- range site.Params.social }}
+    {{- if hasPrefix .link "https://" }}{{ $profiles = $profiles | append .link }}{{ end -}}
+  {{- end -}}
+  {{- $author = merge $author (dict "jobTitle" hugo.Data.me.jobTitle "image" $portrait.Permalink "sameAs" $profiles) -}}
+  {{- if .page.IsHome }}
+    {{- $data = merge $data (dict "@type" "WebSite" "name" site.Title "author" $author) -}}
+  {{- else }}
+    {{- $data = merge $data (dict "@type" "ProfilePage" "mainEntity" $author) -}}
+  {{- end -}}
+{{- else if eq .type "article" }}
+  {{- $data = merge $data (dict "@type" "BlogPosting" "headline" .page.Title
+      "author" $author "mainEntityOfPage" .page.Permalink
+      "datePublished" (.page.PublishDate.Format "2006-01-02T15:04:05Z07:00")
+      "dateModified" (.page.Lastmod.Format "2006-01-02T15:04:05Z07:00")) -}}
+{{- else }}
+  {{- $data = merge $data (dict "@type" "CollectionPage") -}}
+{{- end -}}
+<script type="application/ld+json">{{ $data | jsonify | safeJS }}</script>
