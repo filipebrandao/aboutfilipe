@@ -1,6 +1,6 @@
 ---
 title: About me
-date: 2021-04-22 18:30
+date: 2021-04-22T18:30:00+01:00
 ---
 
 ## About my work

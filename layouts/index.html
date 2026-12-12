@@ -1,40 +1,5 @@
 {{ define "main" }}
-  <section id="about">
-  <p>
-    {{ .Site.Data.me.summary | markdownify }}
-  </p>
-  {{ if isset .Site.Params "social" }}
-      <p>Find me on
-      {{ $length := (len .Site.Params.social) }}
-      {{ range $index, $elem := .Site.Params.social}}
-      {{ if eq $elem.name "email" }}
-        <a class="icon" target="_blank" rel="noopener" href="mailto:{{ $elem.link }}">
-          <i class="fas fa-envelope"></i>
-        </a>
-        {{ else if eq $elem.name "rss" }}
-        <a class="icon" target="_blank" rel="noopener" href="{{ $elem.link }}">
-          <i class="fas fa-rss"></i>
-        </a>
-        {{ else if eq $elem.name "scholar" }}
-        <a class="icon" target="_blank" rel="noopener" href="{{ $elem.link }}">
-          <i class="fas fa-graduation-cap"></i>
-        </a>
-        {{ else }}
-        <a class="icon" target="_blank" rel="noopener" href="{{ $elem.link }}">
-          <i class="fab fa-{{ lower $elem.name }}"></i>
-        </a>
-        {{ end }}
-        {{ if (lt (add $index 2) $length) }}
-          {{- print " , " -}}
-        {{ else if (lt (add $index 1) $length) }}
-          {{- print " and " -}}
-        {{ else }}
-          {{- print "." -}}
-        {{ end }}
-      {{ end }}
-      </p>
-  {{ end }}
-  </section>
+  {{ partial "profile.html" . }}
 
   {{ if .Site.Params.showWritingsOnHomepage }}
   <section id="writing">
@@ -57,7 +22,7 @@
       {{ $showAllPostsOnHomePage = .Site.Params.ShowAllPostsOnHomePage }}
     {{ end }}
     {{ $dataFormat := .Site.Params.dateFormat | default "2006-01-02" }}
-    {{ $mainPosts := (sort ( where site.RegularPages "Type" "in" site.Params.mainSections ) "Date" "desc") }}
+    {{ $mainPosts := (sort ( where site.RegularPages "Type" "in" site.MainSections ) "Date" "desc") }}
     {{ if $showAllPostsOnHomePage }}
     <ul class="post-list">
       {{ range (.Paginate $mainPosts).Pages }}
@@ -72,11 +37,7 @@
 
     {{ else }}
     <ul class="post-list">
-      {{ .Scratch.Set "count" 5 }}
-      {{ if isset .Site.Params "postsonhomepage" }}
-        {{ .Scratch.Set "count" .Site.Params.postsOnHomePage }}
-      {{ end }}
-      {{ range (first (.Scratch.Get "count") $mainPosts) }}
+      {{ range first (site.Params.postsOnHomePage | default 5) $mainPosts }}
         <li class="post-item">
           <div class="meta"><time datetime="{{ time .Date }}" itemprop="datePublished">{{ .Date.Format $dataFormat }}</time></div>
           <span><a href="{{ .Permalink }}">{{ if .Title }} {{- .Title -}} {{ else }} {{- print "Untitled" -}}{{ end }}</a></span>
@@ -88,7 +49,7 @@
   {{ end }}
   
   {{ $showProjectsList := false }}
-  {{ if .Site.Data.projects }}
+  {{ if hugo.Data.projects }}
     {{ $showProjectsList = true }}
   {{ else if (isset .Site.Params "showProjectsList") }}
     {{ $showProjectsList = .Site.Params.ShowProjectsList }}
@@ -101,7 +62,7 @@
   <section id="projects">
     <span class="h1"><a href="{{ $projectsUrl }}">Projects</a></span>
     <ul class="project-list">
-        {{ range .Site.Data.projects.list }}
+        {{ range hugo.Data.projects.list }}
         <li class="project-item">
           <a href="{{ .url }}">{{ .name }}</a>: {{ .desc | markdownify }}
         </li>

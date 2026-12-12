@@ -1,8 +1,11 @@
 [build]
 publish = "public"
-command = "hugo --gc --minify"
+command = "npm run build"
+
+[build.environment]
+HUGO_VERSION = "0.172.2"
+HUGO_ENVIRONMENT = "preview"
 
 [context.production.environment]
-HUGO_VERSION = "0.111.0"
-HUGO_ENV = "production"
+HUGO_ENVIRONMENT = "production"
 HUGO_ENABLEGITINFO = "true"
