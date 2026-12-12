@@ -1,0 +1,24 @@
+<header id="header">
+  <a href="{{ site.Home.RelPermalink }}">
+    {{- $portrait := resources.Get site.Params.logo -}}
+    {{- $small := $portrait.Fill "50x50 center webp q85" -}}
+    {{- $medium := $portrait.Fill "100x100 center webp q85" -}}
+    {{- $large := $portrait.Fill "150x150 center webp q85" }}
+    <img id="logo" alt="" width="{{ $small.Width }}" height="{{ $small.Height }}"
+         src="{{ $small.RelPermalink }}"
+         srcset="{{ $medium.RelPermalink }} 2x, {{ $large.RelPermalink }} 3x">
+    <div id="title">
+      <h1>{{ site.Title }}</h1>
+    </div>
+  </a>
+  <div id="nav">
+    <ul>
+      <li class="icon">
+        <a href="#" aria-label="Menu"><i class="fas fa-bars fa-2x" aria-hidden="true"></i></a>
+      </li>
+      {{ range site.Menus.main }}
+        <li><a href="{{ .URL }}">{{ .Name }}</a></li>
+      {{ end }}
+    </ul>
+  </div>
+</header>
