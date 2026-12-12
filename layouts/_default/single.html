@@ -1,15 +1,10 @@
 {{ define "main" }}
   {{ partial "profile.html" . }}
 
-  <article class="post" itemscope itemtype="http://schema.org/BlogPosting">
-    <!-- TODO: gallery -->
-    <div class="content" itemprop="articleBody">
-    {{ if (eq .Type "search") }}
-      <!-- TODO: search https://gohugo.io/tools/search/ -->
-    {{ else }}
+  <article class="post">
+    <div class="content">
       <h1>{{ .Title }}</h1>
       {{ .Content }}
-    {{ end }}
     </div>
   </article>
 {{ end }}

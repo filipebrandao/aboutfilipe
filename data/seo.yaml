@@ -1,0 +1,8 @@
+archiveTitle: Android development articles
+descriptions:
+  /: Filipe Brandão is a Senior Software Engineer at Busbud. Read his articles on Android development, UI testing with Espresso and faster Gradle builds.
+  /about: Meet Filipe Brandão, a Senior Software Engineer from Portugal. Read about his work at Busbud, Android development and mentoring other engineers.
+  /posts: Practical Android debugging notes by Filipe Brandão, with Kotlin examples for RecyclerView and Espresso and a look at Gradle caching in GitHub Actions.
+  /posts/android-ui-testing-flaky-espresso-vs-viewpager: Use a Kotlin IdlingResource to make Espresso wait for ViewPager2 to finish scrolling before the next test step, both locally and in CI.
+  /posts/faster-android-builds-using-github-actions: How I traced slow Android builds to repeated Gradle downloads after moving from TeamCity to GitHub Actions, and which Gradle directories I cached.
+  /posts/recyclerview-scroll-position-realiable: A Kotlin LinearLayoutManager example for tracking the vertical scroll offset of a RecyclerView with variable item heights, decorations and padding.

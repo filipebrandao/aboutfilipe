@@ -1,14 +1,8 @@
 <head>
   <meta charset="utf-8">
-  <title>{{ if .IsPage }}{{ .Title }} | {{ end }}{{ site.Title }}</title>
-  <link rel="canonical" href="{{ .Permalink }}">
-  {{ with site.Params.description }}<meta name="description" content="{{ . }}">{{ end }}
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="all,follow">
-  <meta name="googlebot" content="index,follow,snippet,archive">
-  {{ partial "opengraph.html" . }}
-  {{ partial "twitter_cards.html" . }}
-  {{ partial "favicon.html" . }}
+  {{ partial "seo.html" . }}
+  <link rel="icon" href="{{ "images/favicon.ico" | relURL }}">
 
   <link rel="preload" href="{{ "fonts/JetBrainsMono-Regular.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{{ "lib/font-awesome/css/all.min.css" | relURL }}">
@@ -17,7 +11,7 @@
 
   {{ if site.Params.rss }}
     {{ with .OutputFormats.Get "RSS" }}
-      <link href="{{ .Permalink }}" rel="{{ .Rel }}" type="{{ .MediaType.Type }}" title="{{ site.Title }}">
+      <link href="{{ .Permalink }}" rel="{{ .Rel }}" type="{{ .MediaType.Type }}" title="{{ $.Title }}">
     {{ end }}
   {{ end }}
   {{ if hugo.IsProduction }}

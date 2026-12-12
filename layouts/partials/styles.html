@@ -1,6 +1,7 @@
 {{/* Dart Sass rejects Cactus's unused @extend. Limit legacy Sass exceptions to the theme. */}}
 {{- $theme := resources.Get "scss/style.scss" | resources.ExecuteAsTemplate "scss/style.scss" . -}}
 {{- $source := replace $theme.Content "@extend $base-style !optional;" "" -}}
+{{- $source = printf "%s\n@import \"site\";" $source -}}
 {{- $options := dict
   "targetPath" "css/styles.css"
   "outputStyle" "compressed"

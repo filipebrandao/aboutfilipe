@@ -5,7 +5,15 @@ command = "npm run build"
 [build.environment]
 HUGO_VERSION = "0.172.2"
 HUGO_ENVIRONMENT = "preview"
+# The live host generates its own sitemap.xml. Keep Hugo's dated sitemap separate.
+HUGO_SITEMAP_FILENAME = "site-pages.xml"
 
 [context.production.environment]
 HUGO_ENVIRONMENT = "production"
 HUGO_ENABLEGITINFO = "true"
+
+[[redirects]]
+from = "/sitemap.xml"
+to = "/site-pages.xml"
+status = 200
+force = true

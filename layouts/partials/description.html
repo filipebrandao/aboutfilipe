@@ -1,0 +1,5 @@
+{{- $description := .Description | default (index hugo.Data.seo.descriptions .Path) -}}
+{{- if not $description }}
+  {{- $description = .Summary | plainify | htmlUnescape | truncate 155 -}}
+{{- end -}}
+{{- return $description -}}
