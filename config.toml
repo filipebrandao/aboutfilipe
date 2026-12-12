@@ -47,7 +47,7 @@ title = "Filipe Brandão"
 
  [[menus.main]]
  name = "About"
- url = "/about"
+ url = "/about/"
  weight = 2
 
 
